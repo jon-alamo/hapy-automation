@@ -1,0 +1,123 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hapy Automation",
+        "description": "Connect your Python automations repo.",
+        "data": {
+          "repo_url": "Repository URL (SSH or HTTPS)",
+          "branch": "Branch",
+          "auth_method": "Authentication method",
+          "personal_access_token": "Personal access token (HTTPS)",
+          "entity_include_pattern": "Entity include regex (sensor/binary_sensor/device_tracker)",
+          "poll_interval_minutes": "Poll interval (minutes)",
+          "dry_run": "Dry-run mode (don't execute real actions)",
+          "enable_webhook": "Enable webhook for instant reload",
+          "ssh_key_path": "Path to the SSH deploy key (e.g. /config/.ssh/id_ed25519). Read-only is enough if the repo already has automations/; write access if you want an empty repo to be auto-initialized."
+        }
+      },
+      "agent": {
+        "title": "Conversational agent (optional)",
+        "description": "Leave everything blank / disabled to skip this. Needs a write-enabled deploy key if you want the agent to commit/push.",
+        "data": {
+          "enable_agent": "Enable the conversational agent",
+          "telegram_bot_token": "Telegram bot token (@BotFather)",
+          "telegram_allowed_chat_ids": "Authorized chat_ids (comma-separated)",
+          "llm_api_base_url": "API base URL (OpenAI-compatible)",
+          "llm_api_key": "API key",
+          "llm_model": "Chat model",
+          "system_prompt": "System prompt",
+          "stt_model": "Transcription model (voice→text)",
+          "tts_model": "Speech model (text→voice)",
+          "tts_voice": "Voice",
+          "language": "Default language (ISO-639-1 code, e.g. es, en)",
+          "audio_api_base_url": "Voice API base URL (optional — empty = same as chat). Useful if your chat provider (e.g. OpenRouter) has no audio support.",
+          "audio_api_key": "Voice API key (optional — empty = same as chat)"
+        }
+      },
+      "generate_key": {
+        "title": "Deploy key generated",
+        "description": "Add this public key as a Deploy Key on your GitHub repository (Settings → Deploy keys → Add deploy key) — tick \"Allow write access\" if you want an empty repo to be auto-initialized or the agent to be able to push. When you have added it, press Submit to continue.\n\n```\n{public_key}\n```"
+      }
+    },
+    "error": {
+      "ssh_key_path_required": "Enter the path to the SSH deploy key.",
+      "ssh_key_path_not_found": "No file found at that path.",
+      "pat_required": "Enter a personal access token.",
+      "telegram_bot_token_required": "Enter the Telegram bot token.",
+      "telegram_allowed_chat_ids_required": "Enter at least one authorized chat_id.",
+      "llm_api_key_required": "Enter the LLM API key.",
+      "ssh_keygen_failed": "Could not generate the SSH key: {error}"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "repo": "Repository and reload",
+          "agent": "Conversational agent",
+          "host_shell": "Host shell access (agent)"
+        }
+      },
+      "repo": {
+        "data": {
+          "repo_url": "Repository URL (SSH or HTTPS)",
+          "branch": "Branch",
+          "auth_method": "Authentication method",
+          "personal_access_token": "Personal access token (HTTPS)",
+          "entity_include_pattern": "Entity include regex (sensor/binary_sensor/device_tracker)",
+          "poll_interval_minutes": "Poll interval (minutes)",
+          "dry_run": "Dry-run mode (don't execute real actions)",
+          "enable_webhook": "Enable webhook for instant reload",
+          "ssh_key_path": "Path to the SSH deploy key. Read-only is enough if the repo already has automations/; write access if you want an empty repo to be auto-initialized."
+        }
+      },
+      "agent": {
+        "data": {
+          "enable_agent": "Enable the conversational agent",
+          "telegram_bot_token": "Telegram bot token (@BotFather)",
+          "telegram_allowed_chat_ids": "Authorized chat_ids (comma-separated)",
+          "llm_api_base_url": "API base URL (OpenAI-compatible)",
+          "llm_api_key": "API key",
+          "llm_model": "Chat model",
+          "system_prompt": "System prompt",
+          "stt_model": "Transcription model (voice→text)",
+          "tts_model": "Speech model (text→voice)",
+          "tts_voice": "Voice",
+          "language": "Default language (ISO-639-1 code, e.g. es, en)",
+          "audio_api_base_url": "Voice API base URL (optional — empty = same as chat). Useful if your chat provider (e.g. OpenRouter) has no audio support.",
+          "audio_api_key": "Voice API key (optional — empty = same as chat)"
+        }
+      },
+      "repo_generate_key": {
+        "title": "Deploy key generated",
+        "description": "Add this public key as a Deploy Key on your GitHub repository (Settings → Deploy keys → Add deploy key) — tick \"Allow write access\" if you want an empty repo to be auto-initialized or the agent to be able to push. When you have added it, press Submit to continue.\n\n```\n{public_key}\n```"
+      },
+      "host_shell": {
+        "title": "Home Assistant host shell access",
+        "description": "Lets the agent run commands on the host over SSH (install/uninstall add-ons and integrations, edit configuration, `ha` CLI). This is UNRESTRICTED command execution for anyone who can message the bot: leave it off unless you want it. Host: the HA host's LAN IP or the Terminal & SSH add-on's name. Leave the key path empty to generate one.",
+        "data": {
+          "enable_host_shell": "Enable host shell access",
+          "host_shell_host": "SSH host (IP or name)",
+          "host_shell_port": "SSH port",
+          "host_shell_user": "SSH user",
+          "host_shell_key_path": "Path to the private key (empty = generate one)"
+        }
+      },
+      "host_shell_generate_key": {
+        "title": "Agent key generated",
+        "description": "Add this public key to the `authorized_keys` of the Terminal & SSH add-on (or of the SSH user you configured) on the host. When done, press Submit to save.\n\n```\n{public_key}\n```"
+      }
+    },
+    "error": {
+      "ssh_key_path_required": "Enter the path to the SSH deploy key.",
+      "ssh_key_path_not_found": "No file found at that path.",
+      "pat_required": "Enter a personal access token.",
+      "telegram_bot_token_required": "Enter the Telegram bot token.",
+      "telegram_allowed_chat_ids_required": "Enter at least one authorized chat_id.",
+      "llm_api_key_required": "Enter the LLM API key.",
+      "ssh_keygen_failed": "Could not generate the SSH key: {error}",
+      "host_shell_host_required": "Enter the SSH host."
+    }
+  }
+}

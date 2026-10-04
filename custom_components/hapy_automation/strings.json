@@ -106,7 +106,7 @@
       },
       "host_shell_generate_key": {
         "title": "Clave del agente generada",
-        "description": "Añade esta clave pública a las `authorized_keys` del addon Terminal & SSH (o del usuario SSH que configuraste) en el host. Cuando lo hayas hecho, pulsa Enviar para guardar.\\n\\n```\\n{public_key}\\n```"
+        "description": "Añade esta clave pública a las `authorized_keys` del addon Terminal & SSH (o del usuario SSH que configuraste) en el host. Cuando lo hayas hecho, pulsa Enviar para guardar.\n\n```\n{public_key}\n```"
       }
     },
     "error": {
@@ -120,4 +120,4 @@
       "host_shell_host_required": "Indica el host SSH."
     }
   }
-}\n
+}
