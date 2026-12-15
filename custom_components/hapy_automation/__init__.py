@@ -21,6 +21,7 @@ from .const import (
     SERVICE_RELOAD,
 )
 from .coordinator import HapyCoordinator
+from .runtime import helpers as runtime_helpers
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -33,6 +34,8 @@ SERVICE_EXPORT_STUBS_SCHEMA = vol.Schema({
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})
+    # Automations compare wall-clock times: use Home Assistant's time zone, not the UTC default
+    runtime_helpers.set_timezone(hass.config.time_zone)
     coordinator = HapyCoordinator(hass, entry)
     hass.data[DOMAIN][entry.entry_id] = coordinator
 
