@@ -64,6 +64,11 @@ ALWAYS_INCLUDED_DOMAINS = frozenset(
         "input_datetime",
         "scene",
         "script",
+        # Used by automations to press buttons (e.g. wake a PC), send
+        # remote commands (TV inputs, IR) and read the forecast.
+        "button",
+        "remote",
+        "weather",
         # Low-cardinality singleton-ish domains (typically one `sun.sun`,
         # a handful of zones/persons per household) that automations
         # reference directly for presence/daylight state — found for real
